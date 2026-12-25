@@ -1,6 +1,6 @@
 ---
 name: summarize
-description: Summarize the current chat session in ASD-STE100 Simplified Technical English. Use when the user asks for STE, STE100 or "AST-STE100", or asks to summarize, recap or wrap up this session, conversation or the changes made in it, or asks for a handoff summary. Not for summarizing an article, file or web page.
+description: Summarize the current chat session in ASD-STE100 Simplified Technical English, so that a reader who was not there can continue the work. Use when the user asks for STE, STE100 or "AST-STE100", or asks to summarize, recap or wrap up this session, conversation or the changes made in it, or asks for a handoff summary. Not for summarizing an article, file or web page.
 metadata:
   author: Ahmad Zakiy
   version: "2026.12.25"
