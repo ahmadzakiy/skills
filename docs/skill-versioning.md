@@ -1,46 +1,22 @@
-# Skill Versioning
+# Skill versioning
 
-This repository uses two layers of versioning:
+## Releases
 
-1. Skill release versions, stored in the skill metadata and folder name.
-2. Lockfile versions, stored in `skills-lock.json`.
+Each skill lives in `skills/<name>/` and has a calendar version, `YYYY.M.D`, in its `SKILL.md`:
 
-## Release Versioning
+```yaml
+metadata:
+  version: "2026.12.25"
+```
 
-Use a versioned folder for each immutable skill release, for example:
+When you change a skill:
 
-- `skills/pixel-2026.2.18/`
+1. Update `metadata.version`.
+2. Update the table in `README.md` if the purpose of the skill changed.
+3. Run `npx skills add . --list` from the repo root to check that the skill is still found.
 
-Inside that folder, keep the skill metadata version aligned with the folder version:
+Git history keeps the older versions. If someone needs a version that never changes, copy the skill to a dated folder such as `skills/<name>-2026-12-25/`, and use the same value for `name` in its `SKILL.md`. Names can hold only lowercase letters, numbers and hyphens, so do not use dots. The website does not list dated folders.
 
-- `metadata.version: "2026.2.18"`
+## Lockfile
 
-Keep an unversioned folder for the latest stable release when you want a stable import path:
-
-- `skills/pixel/`
-
-That gives you both:
-
-- a stable alias for consumers who always want latest
-- a pinned snapshot for consumers who need reproducible behavior
-
-## Lockfile Versioning
-
-`skills-lock.json` is not the skill release version. It records the resolved content hash for each installed skill plus a lock schema version.
-
-- `version` at the top of the file is the lock schema version.
-- `computedHash` entries change whenever a skill file changes.
-
-Regenerate the lock file after any skill update so the hashes match the published content.
-
-## Update Flow
-
-1. Make the skill change.
-2. Update the release version in the skill metadata.
-3. Copy or publish the release into a versioned folder.
-4. Keep the unversioned folder on the latest release if needed.
-5. Refresh `skills-lock.json`.
-
-## Recommended Convention
-
-For this repo, use calendar versions in the form `YYYY.M.DD` for skill releases, because that already matches the existing Pixel release naming.
+`skills-lock.json` belongs to the `skills` CLI. It records the source and content hash of the third-party skills in `.agents/skills/`. It does not cover the skills in `skills/`, so a release does not change it.

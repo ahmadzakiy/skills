@@ -1,42 +1,38 @@
 # Zakiy's Skills
 
-A curated collection of [Agent Skills](https://agentskills.io/home) for frontend development and design implementation, reflecting best practices and specialized knowledge for building modern web interfaces.
+[Agent Skills](https://agentskills.io/home) I use with coding agents such as Claude Code, Codex and Cursor.
 
 ## Installation
 
-```bash
-npx skills add ahmadzakiy/skills --skill pixel
-```
-
-or to install all of them globally:
+Install one skill:
 
 ```bash
-npx skills add ahmadzakiy/skills --skill pixel -g
+npx skills add ahmadzakiy/skills --skill summarize
 ```
 
-Learn more about the CLI usage at [skills](https://github.com/vercel-labs/skills).
+Choose from the full list:
+
+```bash
+npx skills add ahmadzakiy/skills
+```
+
+Add `-g` to install for all your projects instead of the current one. For more options, see the [skills CLI](https://github.com/vercel-labs/skills).
 
 ## Skills
 
-| Skill                                     | Type           | Description                                                                                                                          |
-| ----------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| [pixel](skills/pixel)                     | Latest alias   | Pixel design system implementation with comprehensive reference documentation for components, design tokens, and styling conventions |
-| [pixel-2026.2.18](skills/pixel-2026.2.18) | Pinned release | Reproducible Pixel snapshot for the 2026.2.18 skill version                                                                          |
+| Skill | What it does |
+| --- | --- |
+| [summarize](skills/summarize) | Summarizes the current chat session in ASD-STE100 Simplified Technical English |
+| [audit-docs](skills/audit-docs) | Turns agent instructions into types, lint rules and tests, then measures which remaining text is worth keeping |
 
-## Versioning
+`audit-docs` includes a script that needs Python 3 and git, and runs the `claude` CLI by default.
 
-Skill releases are versioned by folder name and metadata version. The repo keeps an unversioned folder such as `skills/pixel/` as the latest stable alias, and dated release folders such as `skills/pixel-2026.2.18/` for immutable snapshots.
+## Repository layout
 
-Use the unversioned `skills/pixel/` path when you want the latest documented release, and the dated `skills/pixel-2026.2.18/` path when you need a fixed snapshot.
+- `skills/`: the skills published from this repo.
+- `.agents/skills/`: third-party skills used while working on this repo. `skills-lock.json` records their sources.
 
-When a skill is updated:
-
-1. Bump the skill metadata version in `SKILL.md`.
-2. Publish or copy the new release into a versioned folder.
-3. Keep the unversioned folder pointing to the latest release.
-4. Regenerate `skills-lock.json` so the computed hashes match the shipped content.
-
-The `skills-lock.json` file is a resolution lock, not the skill release version. Its top-level `version` field is the lock schema version, while each `computedHash` tracks the exact content of a skill at publish time.
+See [docs/skill-versioning.md](docs/skill-versioning.md) for how releases are versioned.
 
 ## License
 
