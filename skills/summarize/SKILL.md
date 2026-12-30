@@ -1,9 +1,9 @@
 ---
 name: summarize
-description: Summarize the current chat session in ASD-STE100 Simplified Technical English, so that a reader who was not there can continue the work. Use when the user asks for STE, STE100 or "AST-STE100", or asks to summarize, recap or wrap up this session, conversation or the changes made in it, or asks for a handoff summary. Not for summarizing an article, file or web page.
+description: Summarize the current chat session in ASD-STE100 Simplified Technical English, so that a reader who was not there can continue the work. Use when the user asks to summarize, recap or wrap up this session, conversation or the changes made in it, asks for a handoff summary, or asks for any of these in STE, STE100 or "AST-STE100". Not for summarizing an article, file or web page, and not for explaining a topic or rewriting text in STE.
 metadata:
   author: Ahmad Zakiy
-  version: "2026.12.25"
+  version: "2026.12.30"
 ---
 
 # Summarize the session
@@ -40,7 +40,15 @@ What was tested and the result. Tell the reader what was not tested.
 Work that is not done, questions for the user, and known problems.
 ```
 
+If a next step can cause damage, such as lost data or a broken release, start its item with "CAUTION:". Give the command first, then the risk: "CAUTION: Do not run the migration again. A second run deletes the new rows."
+
 Keep the length in proportion to the session. A short session needs only a few lines.
+
+## Diagram
+
+Add a diagram only if the session changed a flow, an architecture or a set of states, and the diagram is easier to understand than the text. Use a maximum of one. Put it below "Changes", as a Mermaid block with short labels. The text must be complete without it, because some readers see only the Mermaid source. If you know that the reader's tool does not render Mermaid, leave the diagram out.
+
+A request from the user overrides these conditions. If the user asks for a diagram, for example "summarize this session with diagram", add one. If the user asks for no diagram, leave it out.
 
 ## Language rules
 
@@ -49,14 +57,17 @@ STE makes text clear for readers who are not native English speakers. Its rules 
 - Write a maximum of 20 words in an instruction and 25 words in a description.
 - Put one topic in each sentence, and one instruction in each instruction sentence.
 - Write a maximum of six sentences in a paragraph.
-- Use the active voice. Name who or what does the action.
-- Use the simple present, simple past or simple future tense. Do not use the "-ing" form of a verb, unless it is part of a technical name.
+- Use the active voice, and name who or what does the action. In a description, you can use the passive if you do not know who did the action. Do not guess.
+- Use the simple present, simple past or simple future tense. Do not use the perfect tense: write "We fixed the error", not "We have fixed the error".
+- Do not use the "-ing" form of a verb, unless it is part of a technical name.
+- Use the short, common word: "make sure" (not "ensure"), "before" (not "prior to"), "start" (not "commence"), "use" (not "utilize"), "about" (not "approximately"), "to" (not "in order to").
 - Keep the articles: "the", "a", "an". Do not use contractions.
 - Use one word for one meaning. If you write "page" first, do not write "screen" later for the same thing.
 - Use a maximum of three nouns together. Write "the test for the footer", not "the footer scroll position regression test".
 - Use a vertical list when a sentence has three or more items.
 - Put a condition before the instruction: "If the test fails, restore the file."
 - Keep technical names as they are: file names, commands, code, product names.
+- If a rule makes a sentence less clear or less accurate, keep the meaning and relax the rule.
 
 **Example**
 
@@ -66,6 +77,6 @@ STE: The navbar has a new style. We also corrected an error in `globals.css`. Th
 
 ## Before you send
 
-Read each sentence again. Divide each sentence that is too long, and change each passive verb. Do not say that the text is certified or fully compliant: you did not compare each word with the official STE dictionary.
+Read each sentence again. Divide each sentence that is too long, and change each passive verb if you know who did the action. Do not say that the text is certified or fully compliant: you did not compare each word with the official STE dictionary.
 
 Give the summary in the chat. Write a file only if the user asks for one.
