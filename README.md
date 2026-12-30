@@ -23,6 +23,7 @@ Add `-g` to install for all your projects instead of the current one. For more o
 | Skill | What it does |
 | --- | --- |
 | [summarize](skills/summarize) | Summarizes the current chat session in ASD-STE100 Simplified Technical English |
+| [create-docs](skills/create-docs) | Creates or refreshes `AGENTS.md`, `docs/PRODUCT.md`, `docs/DESIGN.md` and `docs/SECURITY.md` for a project |
 | [audit-docs](skills/audit-docs) | Turns agent instructions into types, lint rules and tests, then measures which remaining text is worth keeping |
 
 `audit-docs` includes a script that needs Python 3 and git, and runs the `claude` CLI by default.
